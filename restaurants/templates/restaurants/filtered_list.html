@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ cuisine_name }} in {{ city_name }} | Zomato{% endblock %}
+
+{% block content %}
+<section class="restaurants-section">
+    <div class="container">
+        <p class="breadcrumb">
+            <a href="{% url 'home' %}">Home</a> /
+            <span>{{ city_name }}</span> /
+            <span class="breadcrumb-current">{{ cuisine_name }}</span>
+        </p>
+
+        <div class="section-header-row">
+            <div>
+                <h2 class="section-heading">
+                    {{ cuisine_name }} Restaurants in {{ city_name }}
+                    {% if veg_only == 'veg' %}(Pure Veg){% endif %}
+                </h2>
+                <p class="section-subtext">Found {{ total_count }} matching restaurants</p>
+            </div>
+            <a href="{% url 'home' %}" class="clear-filters-btn">Back to All Restaurants</a>
+        </div>
+
+        <div class="restaurant-grid">
+            {% for restaurant in restaurants %}
+            <a href="{% url 'restaurant_detail' restaurant.id %}" class="restaurant-card">
+                <div class="card-img-box">
+                    <img src="{% static 'images/' %}{{ restaurant.image_name }}" alt="{{ restaurant.name }}">
+                    {% if restaurant.offer_text %}
+                    <span class="offer-badge">{{ restaurant.offer_text|upper }}</span>
+                    {% endif %}
+                    {% if restaurant.is_pure_veg == 'Yes' %}
+                    <span class="veg-badge">PURE VEG</span>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <div class="card-row-1">
+                        <h3 class="restaurant-name">{{ restaurant.name|title }}</h3>
+                        <span class="rating-pill">{{ restaurant.rating }} &#9733;</span>
+                    </div>
+                    <div class="card-row-2">
+                        <span class="cuisines-text">{{ restaurant.cuisines|truncatewords:4 }}</span>
+                        <span class="cost-text">₹{{ restaurant.cost_for_two }} for two</span>
+                    </div>
+                    <div class="card-row-3">
+                        <span class="locality-text">{{ restaurant.locality }}</span>
+                        <span class="time-text">{{ restaurant.delivery_time }} min</span>
+                    </div>
+                </div>
+            </a>
+            {% empty %}
+            <div class="empty-state">
+                <h3>No matching restaurants found</h3>
+                <a href="{% url 'home' %}" class="zomato-btn">Browse All Restaurants</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}About Zomato Delhi NCR{% endblock %}
+
+{% block content %}
+<section class="form-page-section">
+    <div class="container form-container">
+        <div class="form-card">
+            <h2 class="section-heading">About Zomato Delhi NCR</h2>
+            <p class="about-text">
+                Zomato Delhi NCR is a food discovery and online ordering web application built with Django using the MVT architecture, SQLite database, and Django Template Language.
+            </p>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <h3>{{ total_restaurants }}</h3>
+                    <p>Active Restaurants</p>
+                </div>
+                <div class="stat-box">
+                    <h3>{{ total_dishes }}</h3>
+                    <p>Dishes on Menu</p>
+                </div>
+            </div>
+            <a href="{% url 'home' %}" class="zomato-btn">Explore Delhi NCR Restaurants</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

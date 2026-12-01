@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders | Zomato Delhi NCR{% endblock %}
+
+{% block content %}
+<section class="restaurants-section">
+    <div class="container">
+        <div class="section-header-row">
+            <div>
+                <h2 class="section-heading">Your Food Orders ({{ order_count }})</h2>
+                <p class="section-subtext">
+                    {% if latest_order %}
+                        Latest order by {{ latest_order.customer_name|title }} at {{ latest_order.restaurant_name }}
+                    {% else %}
+                        No orders placed yet.
+                    {% endif %}
+                </p>
+            </div>
+            <a href="{% url 'home' %}" class="zomato-btn">Order Food Now</a>
+        </div>
+
+        <form method="GET" action="{% url 'order_list' %}" class="order-filter-bar">
+            <input type="text" name="customer" value="{{ search_customer }}" placeholder="Search by customer name...">
+            <select name="status">
+                <option value="">All Statuses</option>
+                <option value="active" {% if status_filter == 'active' %}selected{% endif %}>Active (Exclude Cancelled)</option>
+                <option value="Confirmed" {% if status_filter == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+                <option value="Cancelled" {% if status_filter == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+            </select>
+            <button type="submit" class="zomato-btn">Filter</button>
+            <a href="{% url 'order_list' %}" class="clear-filters-btn">Reset</a>
+        </form>
+
+        <div class="orders-list">
+            {% for order in orders %}
+            <div class="order-row-card">
+                <div class="order-info">
+                    <div class="order-top-line">
+                        <h3>#{{ order.id }} &mdash; {{ order.dish_name }} (&times;{{ order.quantity }})</h3>
+                        <span class="status-badge {% if order.order_status == 'Cancelled' %}status-cancelled{% else %}status-confirmed{% endif %}">
+                            {{ order.order_status|upper }}
+                        </span>
+                    </div>
+                    <p><strong>Restaurant:</strong> {{ order.restaurant_name }}</p>
+                    <p><strong>Customer:</strong> {{ order.customer_name|title }} ({{ order.phone }})</p>
+                    <p><strong>Address:</strong> {{ order.delivery_address }} &bull; <strong>Date:</strong> {{ order.order_date }}</p>
+                </div>
+                <div class="order-actions">
+                    <div class="order-amount">₹{{ order.total_amount|add:30 }}</div>
+                    <span class="muted-text">incl. ₹30 delivery</span>
+                    {% if order.order_status != 'Cancelled' %}
+                    <form method="POST" action="{% url 'cancel_order' order.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="cancel-btn">Cancel Order</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state">
+                <h3>No orders found</h3>
+                <p>Explore Delhi NCR restaurants and place your first order!</p>
+                <a href="{% url 'home' %}" class="zomato-btn">Browse Restaurants</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

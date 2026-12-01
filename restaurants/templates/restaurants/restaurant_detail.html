@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ restaurant.name }} - Order Online | Zomato{% endblock %}
+
+{% block content %}
+<section class="detail-hero">
+    <div class="container">
+        <p class="breadcrumb">
+            <a href="{% url 'home' %}">Home</a> /
+            <span>{{ restaurant.city }}</span> /
+            <span class="breadcrumb-current">{{ restaurant.name }}</span>
+        </p>
+
+        <div class="detail-banner">
+            <div class="detail-banner-img">
+                <img src="{% static 'images/' %}{{ restaurant.image_name }}" alt="{{ restaurant.name }}">
+            </div>
+            <div class="detail-banner-info">
+                <div class="detail-title-row">
+                    <h1>{{ restaurant.name|title }}</h1>
+                    <span class="rating-pill rating-pill-lg">{{ restaurant.rating }} &#9733;</span>
+                </div>
+                <p class="detail-cuisines">{{ restaurant.cuisines }}</p>
+                <p class="detail-locality">{{ restaurant.locality }}, {{ restaurant.city }}</p>
+                <div class="detail-meta-tags">
+                    <span class="meta-chip">{{ restaurant.delivery_time }} mins delivery</span>
+                    <span class="meta-chip">₹{{ restaurant.cost_for_two }} for two</span>
+                    {% if restaurant.is_pure_veg == 'Yes' %}
+                    <span class="meta-chip meta-veg">Pure Veg</span>
+                    {% else %}
+                    <span class="meta-chip">Veg &amp; Non-Veg</span>
+                    {% endif %}
+                    <span class="meta-chip">Partner since {{ restaurant.opened_date }}</span>
+                </div>
+                {% if restaurant.offer_text %}
+                <div class="detail-offer-box">
+                    <strong>Active Offer:</strong> {{ restaurant.offer_text|upper }}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="menu-section">
+    <div class="container detail-layout">
+        <div class="menu-column">
+            <h2 class="section-heading">Order Online Menu ({{ menu_count }} Dishes)</h2>
+
+            {% for item in menu_items %}
+            <div class="menu-item-card">
+                <div class="menu-item-left">
+                    <div class="veg-dot-box {% if item.is_veg == 'Yes' %}veg-box{% else %}nonveg-box{% endif %}">
+                        <span class="veg-dot"></span>
+                    </div>
+                    <h3 class="dish-title">{{ item.dish_name }}</h3>
+                    <span class="dish-category">{{ item.category }}</span>
+                    <p class="dish-price">₹{{ item.price }}</p>
+                    <p class="dish-desc">{{ item.description|capfirst }}</p>
+                </div>
+                <div class="menu-item-right">
+                    <img src="{% static 'images/' %}{{ item.image_name }}" alt="{{ item.dish_name }}" class="dish-thumb">
+                    <a href="{% url 'place_order' restaurant.id item.id %}" class="add-order-btn">Order Now</a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state">
+                <p>No menu items added for this restaurant yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="review-column">
+            <div class="form-card">
+                <h3>Write a Review</h3>
+                {% if error_message %}
+                <div class="alert-error">{{ error_message }}</div>
+                {% endif %}
+                {% if success_message %}
+                <div class="alert-success">{{ success_message }}</div>
+                {% endif %}
+
+                <form method="POST" action="{% url 'restaurant_detail' restaurant.id %}">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" name="customer_name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Rating (1 to 5)</label>
+                        <select name="rating">
+                            <option value="5">5 - Loved it</option>
+                            <option value="4">4 - Great</option>
+                            <option value="3">3 - Good</option>
+                            <option value="2">2 - Average</option>
+                            <option value="1">1 - Poor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Review</label>
+                        <textarea name="comment" rows="3" placeholder="Share your experience..." required></textarea>
+                    </div>
+                    <button type="submit" class="zomato-btn full-width">Submit Review</button>
+                </form>
+            </div>
+
+            <div class="reviews-list-box">
+                <h3>Customer Reviews ({{ review_count }})</h3>
+                {% for review in reviews %}
+                <div class="review-card">
+                    <div class="review-header">
+                        <strong>{{ review.customer_name|title }}</strong>
+                        <span class="rating-pill">{{ review.rating }}.0 &#9733;</span>
+                    </div>
+                    <div class="review-text">{{ review.comment|linebreaks }}</div>
+                    <span class="review-date">Reviewed on {{ review.review_date }}</span>
+                </div>
+                {% empty %}
+                <p class="muted-text">No reviews yet. Be the first to review!</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

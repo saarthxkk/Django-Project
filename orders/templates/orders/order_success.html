@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Confirmed | Zomato{% endblock %}
+
+{% block content %}
+<section class="form-page-section">
+    <div class="container form-container">
+        <div class="form-card success-card">
+            <div class="success-tick">&#10003;</div>
+            <h2>Order Confirmed!</h2>
+            <p class="section-subtext">Order #{{ order.id }} has been sent to <strong>{{ order.restaurant_name }}</strong>.</p>
+
+            <div class="bill-summary">
+                <div class="bill-row">
+                    <span>Customer</span>
+                    <strong>{{ order.customer_name|title }}</strong>
+                </div>
+                <div class="bill-row">
+                    <span>Dish Ordered</span>
+                    <strong>{{ order.dish_name }} &times; {{ order.quantity }}</strong>
+                </div>
+                <div class="bill-row">
+                    <span>Delivery Address</span>
+                    <strong>{{ order.delivery_address }}</strong>
+                </div>
+                <div class="bill-row">
+                    <span>Order Date</span>
+                    <strong>{{ order.order_date }}</strong>
+                </div>
+                <div class="bill-row bill-grand">
+                    <span>Total Paid (incl. ₹30 delivery)</span>
+                    <strong>₹{{ order.total_amount|add:30 }}</strong>
+                </div>
+            </div>
+
+            <div class="action-buttons-row">
+                <a href="{% url 'order_list' %}" class="zomato-btn">View All Orders</a>
+                <a href="{% url 'home' %}" class="clear-filters-btn">Order More Food</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Restaurant | Zomato Delhi NCR{% endblock %}
+
+{% block content %}
+<section class="form-page-section">
+    <div class="container form-container">
+        <div class="form-card">
+            <h2 class="section-heading">Partner with Zomato</h2>
+            <p class="section-subtext">Register a new Delhi NCR restaurant into the live database.</p>
+
+            {% if error_message %}
+            <div class="alert-error">{{ error_message }}</div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'add_restaurant' %}">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Restaurant Name</label>
+                    <input type="text" name="name" placeholder="e.g. Karim's Delhi" required>
+                </div>
+                <div class="form-group">
+                    <label>Cuisines</label>
+                    <input type="text" name="cuisines" placeholder="e.g. North Indian, Mughlai, Biryani" required>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Locality</label>
+                        <input type="text" name="locality" placeholder="e.g. Connaught Place" required>
+                    </div>
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" name="city" value="Delhi NCR" required>
+                    </div>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Cost for Two (₹)</label>
+                        <input type="number" name="cost_for_two" placeholder="e.g. 500" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery Time (mins)</label>
+                        <input type="number" name="delivery_time" placeholder="e.g. 30" required>
+                    </div>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Rating (out of 5)</label>
+                        <input type="text" name="rating" value="4.2">
+                    </div>
+                    <div class="form-group">
+                        <label>Pure Veg?</label>
+                        <select name="is_pure_veg">
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label>Offer Text</label>
+                        <input type="text" name="offer_text" placeholder="e.g. 40% OFF up to ₹80">
+                    </div>
+                    <div class="form-group">
+                        <label>Food Photo</label>
+                        <select name="image_name">
+                            <option value="thali.jpg">North Indian Thali</option>
+                            <option value="biryani.jpg">Biryani</option>
+                            <option value="pizza.jpg">Pizza</option>
+                            <option value="burger.jpg">Burger</option>
+                            <option value="momos.jpg">Momos</option>
+                            <option value="chinese.jpg">Chinese</option>
+                            <option value="rolls.jpg">Kathi Rolls</option>
+                            <option value="cake.jpg">Cake &amp; Desserts</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="zomato-btn full-width">Add Restaurant</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

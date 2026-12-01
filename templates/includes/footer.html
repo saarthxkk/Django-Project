@@ -1,0 +1,66 @@
+<footer class="footer">
+    <div class="container">
+        <div class="footer-top">
+            <span class="zomato-logo footer-logo">zomato</span>
+            <div class="footer-selectors">
+                <span class="footer-pill">India</span>
+                <span class="footer-pill">English</span>
+            </div>
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>ABOUT ZOMATO</h4>
+                <ul>
+                    <li><a href="{% url 'about' %}">Who We Are</a></li>
+                    <li><a href="{% url 'home' %}">Blog</a></li>
+                    <li><a href="{% url 'about' %}">Work With Us</a></li>
+                    <li><a href="{% url 'about' %}">Investor Relations</a></li>
+                    <li><a href="{% url 'about' %}">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>ZOMAVERSE</h4>
+                <ul>
+                    <li><a href="{% url 'home' %}">Zomato</a></li>
+                    <li><a href="{% url 'pure_veg' %}">Pure Veg NCR</a></li>
+                    <li><a href="{% url 'dining_out' %}">Feeding India</a></li>
+                    <li><a href="{% url 'nightlife' %}">Hyperpure</a></li>
+                    <li><a href="{% url 'order_list' %}">Live Orders</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>FOR RESTAURANTS</h4>
+                <ul>
+                    <li><a href="{% url 'add_restaurant' %}">Partner With Us</a></li>
+                    <li><a href="{% url 'add_restaurant' %}">Add Your Restaurant</a></li>
+                    <li><a href="/admin/">Restaurant Admin</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>LEARN MORE</h4>
+                <ul>
+                    <li><a href="{% url 'about' %}">Privacy</a></li>
+                    <li><a href="{% url 'about' %}">Security</a></li>
+                    <li><a href="{% url 'about' %}">Terms</a></li>
+                    <li><a href="{% url 'city_delivery' 'delhi-ncr' %}">Delhi NCR Directory</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>POPULAR CUISINES</h4>
+                <ul>
+                    <li><a href="{% url 'filter_cuisine_veg' 'North Indian' 'all' %}">North Indian</a></li>
+                    <li><a href="{% url 'filter_cuisine_veg' 'Biryani' 'all' %}">Biryani</a></li>
+                    <li><a href="{% url 'filter_cuisine_veg' 'Pizza' 'all' %}">Pizza</a></li>
+                    <li><a href="{% url 'filter_cuisine_veg' 'Burger' 'veg' %}">Veg Burgers</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <hr class="footer-hr">
+
+        <p class="footer-bottom">
+            By continuing past this page, you agree to our Terms of Service, Cookie Policy, Privacy Policy and Content Policies. All trademarks are properties of their respective owners. Zomato Delhi NCR Student Project.
+        </p>
+    </div>
+</footer>

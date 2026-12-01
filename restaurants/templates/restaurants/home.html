@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Order Food Online in {{ city_name }} | Zomato{% endblock %}
+
+{% block content %}
+<section class="breadcrumb-section">
+    <div class="container">
+        <p class="breadcrumb">
+            <a href="{% url 'home' %}">Home</a> /
+            <span>India</span> /
+            <span>{{ city_name }}</span> /
+            <span class="breadcrumb-current">Order Food Online</span>
+        </p>
+
+        <div class="tabs-bar">
+            <a href="{% url 'home' %}" class="tab-item {% if active_tab == 'delivery' %}active{% endif %}">
+                <div class="tab-icon-circle {% if active_tab == 'delivery' %}tab-circle-delivery{% endif %}">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="{% if active_tab == 'delivery' %}#EF4F5F{% else %}#696969{% endif %}" stroke-width="1.8">
+                        <circle cx="6.5" cy="17.5" r="2.5"></circle>
+                        <circle cx="17.5" cy="17.5" r="2.5"></circle>
+                        <path d="M9 17.5h6M16 17.5l-2-8h-3l-2 4H5M14 9.5h3l2 4"></path>
+                    </svg>
+                </div>
+                <span>Delivery</span>
+            </a>
+
+            <a href="{% url 'dining_out' %}" class="tab-item {% if active_tab == 'dining' %}active{% endif %}">
+                <div class="tab-icon-circle {% if active_tab == 'dining' %}tab-circle-dining{% endif %}">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="{% if active_tab == 'dining' %}#EF4F5F{% else %}#696969{% endif %}" stroke-width="1.8">
+                        <path d="M6 3v7a3 3 0 0 0 6 0V3M9 3v18M17 3v18M17 3c2 2 2 6 0 8"></path>
+                    </svg>
+                </div>
+                <span>Dining Out</span>
+            </a>
+
+            <a href="{% url 'nightlife' %}" class="tab-item {% if active_tab == 'nightlife' %}active{% endif %}">
+                <div class="tab-icon-circle {% if active_tab == 'nightlife' %}tab-circle-night{% endif %}">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="{% if active_tab == 'nightlife' %}#EF4F5F{% else %}#696969{% endif %}" stroke-width="1.8">
+                        <path d="M8 21h8M12 15v6M6 3h12l-2 8a4 4 0 0 1-8 0L6 3z"></path>
+                    </svg>
+                </div>
+                <span>Nightlife</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="filters-section">
+    <div class="container">
+        <div class="filter-pills">
+            <a href="{% url 'home' %}" class="filter-pill {% if not veg_filter and not min_rating and not max_cost and not max_time and not cuisine_filter and not sort_by %}active-pill{% endif %}">
+                All Restaurants
+            </a>
+            <a href="{% url 'home' %}?veg=Yes" class="filter-pill {% if veg_filter == 'Yes' %}active-pill{% endif %}">
+                Pure Veg
+            </a>
+            <a href="{% url 'home' %}?rating=4.0" class="filter-pill {% if min_rating == '4.0' %}active-pill{% endif %}">
+                Rating: 4.0+
+            </a>
+            <a href="{% url 'home' %}?max_time=30" class="filter-pill {% if max_time == '30' %}active-pill{% endif %}">
+                Fast Delivery
+            </a>
+            <a href="{% url 'home' %}?max_cost=300" class="filter-pill {% if max_cost == '300' %}active-pill{% endif %}">
+                Under ₹300 for two
+            </a>
+            <a href="{% url 'home' %}?sort=rating" class="filter-pill {% if sort_by == 'rating' %}active-pill{% endif %}">
+                Sort: Top Rated
+            </a>
+            <a href="{% url 'home' %}?sort=cost_low" class="filter-pill {% if sort_by == 'cost_low' %}active-pill{% endif %}">
+                Sort: Low to High
+            </a>
+            <a href="{% url 'filter_cuisine_veg' 'North Indian' 'all' %}" class="filter-pill">
+                North Indian
+            </a>
+            <a href="{% url 'filter_cuisine_veg' 'Biryani' 'all' %}" class="filter-pill">
+                Biryani
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="inspiration-section">
+    <div class="container">
+        <h2 class="section-heading">Inspiration for your first order</h2>
+        <div class="carousel-wrapper">
+            <button type="button" class="carousel-arrow arrow-left" onclick="scrollTrack('inspiration-track', -320)">&#8249;</button>
+            <div class="circle-track" id="inspiration-track">
+                {% for dish in inspiration_dishes|slice:":8" %}
+                <a href="{% url 'home' %}?cuisine={{ dish.name }}" class="inspiration-card">
+                    <div class="inspiration-img-wrap">
+                        <img src="{% static 'images/' %}{{ dish.image }}" alt="{{ dish.name }}">
+                    </div>
+                    <p class="circle-title">{{ dish.name }}</p>
+                </a>
+                {% endfor %}
+            </div>
+            <button type="button" class="carousel-arrow arrow-right" onclick="scrollTrack('inspiration-track', 320)">&#8250;</button>
+        </div>
+    </div>
+</section>
+
+<section class="brands-section">
+    <div class="container">
+        <h2 class="section-heading">Top brands for you</h2>
+        <div class="carousel-wrapper">
+            <button type="button" class="carousel-arrow arrow-left" onclick="scrollTrack('brands-track', -320)">&#8249;</button>
+            <div class="circle-track" id="brands-track">
+                {% for brand in top_brands|slice:":8" %}
+                <a href="{% url 'restaurant_detail' brand.id %}" class="brand-card">
+                    <div class="brand-img-wrap">
+                        <img src="{% static 'images/' %}{{ brand.image_name }}" alt="{{ brand.name }}">
+                    </div>
+                    <p class="circle-title">{{ brand.name|truncatewords:2 }}</p>
+                    <span class="brand-time">{{ brand.delivery_time }} min</span>
+                </a>
+                {% empty %}
+                <p>No top brands available.</p>
+                {% endfor %}
+            </div>
+            <button type="button" class="carousel-arrow arrow-right" onclick="scrollTrack('brands-track', 320)">&#8250;</button>
+        </div>
+    </div>
+</section>
+
+<section class="restaurants-section">
+    <div class="container">
+        <div class="section-header-row">
+            <div>
+                <h2 class="section-heading">
+                    {% if cuisine_filter %}
+                        {{ cuisine_filter }} Delivery Restaurants in {{ city_name }}
+                    {% elif search_query %}
+                        Search results for "{{ search_query }}" in {{ city_name }}
+                    {% else %}
+                        Order food online in {{ city_name }}
+                    {% endif %}
+                </h2>
+                <p class="section-subtext">
+                    Showing {{ restaurants|length }} restaurants
+                    {% if first_restaurant %}
+                        | Top rated: {{ first_restaurant.name }}
+                    {% endif %}
+                    | Popular cuisines: {{ top_cuisines|join:", " }}
+                </p>
+            </div>
+            {% if search_query or cuisine_filter or veg_filter or min_rating or max_cost or max_time or sort_by %}
+            <a href="{% url 'home' %}" class="clear-filters-btn">Clear Filters</a>
+            {% endif %}
+        </div>
+
+        <div class="restaurant-grid">
+            {% for restaurant in restaurants %}
+            <a href="{% url 'restaurant_detail' restaurant.id %}" class="restaurant-card {% if forloop.counter|divisibleby:3 %}third-card{% endif %}">
+                <div class="card-img-box">
+                    <img src="{% static 'images/' %}{{ restaurant.image_name }}" alt="{{ restaurant.name }}">
+                    {% if restaurant.offer_text %}
+                    <span class="offer-badge">{{ restaurant.offer_text|upper }}</span>
+                    {% endif %}
+                    {% if restaurant.is_pure_veg == 'Yes' %}
+                    <span class="veg-badge">PURE VEG</span>
+                    {% endif %}
+                </div>
+
+                <div class="card-body">
+                    <div class="card-row-1">
+                        <h3 class="restaurant-name">{{ restaurant.name|title }}</h3>
+                        <span class="rating-pill">
+                            {{ restaurant.rating }} &#9733;
+                        </span>
+                    </div>
+
+                    <div class="card-row-2">
+                        <span class="cuisines-text">{{ restaurant.cuisines|truncatewords:4 }}</span>
+                        <span class="cost-text">₹{{ restaurant.cost_for_two }} for two</span>
+                    </div>
+
+                    <div class="card-row-3">
+                        <span class="locality-text">{{ restaurant.locality|lower }}</span>
+                        <span class="time-text">{{ restaurant.delivery_time }} min</span>
+                    </div>
+                </div>
+            </a>
+            {% empty %}
+            <div class="empty-state">
+                <h3>No restaurants found</h3>
+                <p>Try searching a different dish or clearing your active filters.</p>
+                <a href="{% url 'home' %}" class="zomato-btn">View All Delhi NCR Restaurants</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
